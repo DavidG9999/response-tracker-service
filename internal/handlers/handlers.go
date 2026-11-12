@@ -96,8 +96,8 @@ func (h *Handler) UpdateTask(w http.ResponseWriter, r *http.Request) {
 
 	task, err := h.store.Update(id, &input)
 	if err != nil {
-		if strings.Contains(err.Error(), "record not found") {
-			respondWithError(w, http.StatusNotFound, "Задача не найдена: "+err.Error())
+		if strings.Contains(err.Error(), "запись с id не найдена") {
+			respondWithError(w, http.StatusNotFound, "Задача не найдена")
 		} else {
 			respondWithError(w, http.StatusInternalServerError, "Ошибка обновления задачи: "+err.Error())
 		}
@@ -116,8 +116,8 @@ func (h *Handler) DeleteTask(w http.ResponseWriter, r *http.Request) {
 
 	err = h.store.Delete(id)
 	if err != nil {
-		if strings.Contains(err.Error(), "record not found") {
-			respondWithError(w, http.StatusNotFound, "Задача не найдена: "+err.Error())
+		if strings.Contains(err.Error(), "запись с id не найдена") {
+			respondWithError(w, http.StatusNotFound, "Задача не найдена")
 		} else {
 			respondWithError(w, http.StatusInternalServerError, "Ошибка удаления задачи: "+err.Error())
 		}

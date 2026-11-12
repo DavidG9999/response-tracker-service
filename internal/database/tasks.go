@@ -47,11 +47,10 @@ func (t *TaskStore) GetById(id int) (*models.Task, error) {
 
 	err := t.db.Get(&task, query, id)
 	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, fmt.Errorf("db.GetById: запись с таким id не найдена: %w", err)
+		}
 		return nil, fmt.Errorf("ошибка метода db.GetById: %w", err)
-	}
-
-	if errors.Is(err, sql.ErrNoRows) {
-		return nil, fmt.Errorf("db.GetById: запись с таким id не найдена: %w", err)
 	}
 
 	return &task, nil
