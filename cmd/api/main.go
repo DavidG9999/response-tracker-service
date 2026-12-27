@@ -1,8 +1,8 @@
 package main
 
 import (
-	"RestApiService/internal/database"
-	"RestApiService/internal/handlers"
+	"response-tracker-service/internal/database"
+	"response-tracker-service/internal/handlers"
 	"log"
 	"net/http"
 	"os"

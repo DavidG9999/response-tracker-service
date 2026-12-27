@@ -1,7 +1,7 @@
 package database
 
 import (
-	"RestApiService/internal/models"
+	"response-tracker-service/internal/models"
 	"database/sql"
 	"errors"
 	"fmt"

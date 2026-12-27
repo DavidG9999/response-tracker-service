@@ -1,9 +1,9 @@
 package handlers
 
 import (
-	"RestApiService/internal/database"
-	"RestApiService/internal/helper"
-	"RestApiService/internal/models"
+	"response-tracker-service/internal/database"
+	"response-tracker-service/internal/helper"
+	"response-tracker-service/internal/models"
 	"encoding/json"
 	"net/http"
 	"strings"
